@@ -1,0 +1,26 @@
+{% extends 'master.html' %}
+
+{% block body %}
+
+<section id="form"><!--form-->
+		<div class="container">
+			<div class="row">
+				<div class="col-sm-4 col-sm-offset-1">
+					<div class="login-form"><!--login form-->
+						<h2>Login Account</h2>
+						<form method="post" >
+                            {% csrf_token %}
+                            {% for field in form %}
+                            {{field.errors}}
+                            <p>{{field}}</p>
+                            {% endfor %}
+
+                            <button class="btn btn-primary" type="submit">Login</button>
+                            <a href="{% url 'signup' %}">Create your Account</a>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+</section>
+{% endblock %}
